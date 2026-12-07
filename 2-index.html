@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voice Room - Free Voice Chat App for Android</title>
+<meta name="description" content="Voice Room is a free voice chat app for Android. Create a room, share the code and talk with your friends. No account, no ads, about 1.4 MB. Download the APK.">
+<meta name="keywords" content="voice chat, voice room, free voice chat app, android voice chat, talk with friends, gaming voice chat, group voice call">
+<meta name="theme-color" content="#0a0d16">
+<link rel="canonical" href="https://ppygaming.github.io/voice-room/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Voice Room - Free Voice Chat App for Android">
+<meta property="og:description" content="Create a room, share the code and talk. No account, no ads, about 1.4 MB.">
+<meta property="og:image" content="https://ppygaming.github.io/voice-room/3-og.png">
+<meta property="og:url" content="https://ppygaming.github.io/voice-room/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="2-logo.png">
+<link rel="apple-touch-icon" href="2-logo.png">
+<link rel="manifest" href="site.webmanifest">
+<script>document.documentElement.className+=" js"</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Voice Room","operatingSystem":"Android 10+","applicationCategory":"CommunicationApplication","description":"Free voice chat with friends. Create a room, share the code and talk. No account, no ads.","fileSize":"1.4MB","downloadUrl":"https://voiceroom.tamilcraftersstudio.in/VoiceRoom-r8ef3c1eb.apk","softwareVersion":"1.0.15","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","name":"Tamil Crafters Studio","url":"https://tamilcraftersstudio.in/"}}
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#fff;background:#0a0d16}
+#bgm{position:fixed;inset:-28px;z-index:-1;pointer-events:none;
+  background:linear-gradient(rgba(9,11,22,.5),rgba(9,11,22,.8)),url("1-voice-bg.webp") center/cover}
+.wrap{max-width:1160px;margin:0 auto;padding:0 18px;position:relative}
+a{color:#c7cdff}
+/* loader */
+#loader{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:radial-gradient(130% 130% at 50% 16%,#171b2e 0%,#0a0d16 62%);transition:opacity .55s ease,transform .55s ease}
+#loader.hide{opacity:0;transform:scale(1.06);pointer-events:none}
+#loader .stage{position:relative;width:150px;height:150px;display:grid;place-items:center}
+#loader .orbit{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#8b5cf6,#6b7bff,#c084fc,rgba(139,92,246,0) 72%,#8b5cf6);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3.5px));animation:spin 2.4s linear infinite}
+#loader .stack{position:relative;width:112px;height:112px;border-radius:32px;overflow:hidden;border:2px solid rgba(255,255,255,.28);box-shadow:0 0 0 6px rgba(255,255,255,.05),0 0 34px rgba(139,92,246,.35),0 14px 40px rgba(0,0,0,.55)}
+#loader .stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#loader .bar{width:min(220px,58vw);height:4px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden}
+#loader .fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#8b5cf6,#6b7bff,#c084fc);box-shadow:0 0 12px rgba(139,92,246,.6);transition:width .3s ease}
+#loader p{font-size:11px;letter-spacing:4.5px;color:#9aa2b5;font-weight:600;animation:glow 1.6s ease-in-out infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glow{from{opacity:.55}to{opacity:1}}
+html.js body:not(.ready) #page{opacity:0;transform:translateY(14px)}
+html.js #page{transition:opacity .6s ease .08s,transform .6s ease .08s}
+@media(prefers-reduced-motion:reduce){#loader .orbit,#loader p{animation:none}}
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(10,13,22,.75);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav-in{max-width:1160px;margin:0 auto;padding:13px 18px;display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:700;font-size:17px}
+.brand img{width:32px;height:32px;border-radius:9px}
+.nav-links{margin-left:auto;display:flex;gap:20px;align-items:center}
+.nav-links a{color:#aab1c0;text-decoration:none;font-size:14px;font-weight:600}
+.nav-links a:hover{color:#fff}
+.nav-cta{color:#fff !important;padding:9px 18px;border-radius:14px;font-size:14px;background:linear-gradient(135deg,rgba(255,248,235,.16),rgba(255,240,215,.06) 55%,rgba(255,248,235,.12));border:1px solid rgba(255,250,240,.5);border-bottom-color:rgba(255,250,240,.2);box-shadow:inset 4px 0 0 #8b5cf6,0 6px 18px rgba(0,0,0,.3)}
+@media(max-width:640px){.nav-links{gap:14px}.nav-links a{font-size:13px}}
+/* hero */
+.hero{text-align:center;padding:44px 0 22px}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;letter-spacing:2px;color:#aab1c0;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);padding:7px 16px;border-radius:999px;margin-bottom:20px}
+.logo{width:128px;height:128px;border-radius:32px;object-fit:cover;border:2px solid rgba(255,255,255,.3);box-shadow:0 0 0 6px rgba(255,255,255,.06),0 0 44px rgba(139,92,246,.35),0 14px 40px rgba(0,0,0,.55)}
+h1{font-size:clamp(34px,7vw,52px);margin-top:16px;text-shadow:0 3px 14px rgba(0,0,0,.8);letter-spacing:-.5px}
+.sub{color:#cfd3dc;margin-top:12px;font-size:16.5px;max-width:560px;margin-left:auto;margin-right:auto;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.cta-row{display:flex;gap:14px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:700;font-size:16.5px;letter-spacing:.2px;padding:16px 30px;border-radius:22px;text-shadow:0 1px 3px rgba(0,0,0,.7);
+  background:linear-gradient(135deg,rgba(255,248,235,.16),rgba(255,240,215,.05) 55%,rgba(255,248,235,.11));
+  border:1px solid rgba(255,250,240,.55);border-bottom-color:rgba(255,250,240,.22);
+  backdrop-filter:blur(22px) saturate(180%) brightness(1.05);-webkit-backdrop-filter:blur(22px) saturate(180%) brightness(1.05);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.12),inset 4px 0 0 #8b5cf6,0 10px 30px rgba(0,0,0,.3);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35),inset 4px 0 0 #7c8cff,0 10px 30px rgba(0,0,0,.25)}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.chip{font-size:13px;font-weight:600;color:#cfd3dc;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);padding:8px 15px;border-radius:999px}
+.chip b{color:#fff}
+/* phone mock */
+.mock{max-width:340px;margin:34px auto 0;text-align:left;padding:20px;border-radius:26px;
+  background:linear-gradient(135deg,rgba(255,248,235,.13),rgba(255,240,215,.04) 55%,rgba(255,248,235,.09));
+  border:1px solid rgba(255,250,240,.4);border-bottom-color:rgba(255,250,240,.18);
+  backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),0 18px 50px rgba(0,0,0,.4)}
+.mock-top{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+.mock-top img{width:44px;height:44px;border-radius:13px}
+.mock-top b{font-size:15.5px}.mock-top span{display:block;font-size:12px;color:#b8bfd4}
+.mock-code{text-align:center;font-size:30px;letter-spacing:6px;font-weight:800;padding:13px;border:1px dashed rgba(255,255,255,.35);border-radius:16px;margin-bottom:15px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.mock-row{display:flex;gap:10px;justify-content:center;margin-bottom:15px}
+.avatar{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:18px;box-shadow:0 0 0 3px #43d17a,0 0 14px rgba(67,209,122,.6)}
+.avatar.mute{box-shadow:none;opacity:.55}
+.mock-btns{display:flex;gap:10px}
+.mock-btn{flex:1;display:flex;align-items:center;justify-content:center;padding:12px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18)}
+.mock-btn.red{background:#d9455a;border-color:#ff8a99}
+/* sections */
+section{padding:30px 0}
+h2{font-size:13px;letter-spacing:2.5px;color:#aab1c0;margin:0 4px 14px;font-weight:600;text-transform:uppercase}
+.h2c{text-align:center}
+.big{font-size:clamp(26px,5vw,38px);font-weight:800;letter-spacing:-.5px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.7);margin-bottom:12px}
+.lead{color:#cfd3dc;font-size:16px;max-width:640px;text-shadow:0 1px 6px rgba(0,0,0,.55)}
+.center{text-align:center}.center .lead{margin:0 auto}
+.grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:20px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr);gap:20px}}
+.card{position:relative;overflow:hidden;border-radius:26px;padding:22px 20px 22px 22px;
+  background:linear-gradient(135deg,rgba(255,248,235,.13),rgba(255,240,215,.04) 55%,rgba(255,248,235,.09));
+  border:1px solid rgba(255,250,240,.4);border-bottom-color:rgba(255,250,240,.18);
+  backdrop-filter:blur(22px) saturate(180%) brightness(1.05);-webkit-backdrop-filter:blur(22px) saturate(180%) brightness(1.05);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.4),inset 0 -1px 0 rgba(255,255,255,.1),inset 4px 0 0 var(--a,#8b5cf6),0 10px 30px rgba(0,0,0,.3);
+  transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.card::before{content:"";position:absolute;left:8%;right:8%;top:0;height:46%;border-radius:0 0 50% 50%/0 0 100% 100%;background:linear-gradient(rgba(255,255,255,.14),rgba(255,255,255,0));pointer-events:none}
+.ficon{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);margin-bottom:14px;position:relative}
+.card h3{font-size:17px;font-weight:700;margin-bottom:7px;position:relative;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.card p{font-size:14px;color:#cfd3dc;position:relative;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+/* about us */
+.about-card{max-width:760px;margin:20px auto 0;text-align:center;padding:30px 24px;--a:#8b5cf6}
+.about-card p{color:#cfd3dc;font-size:15.5px;max-width:560px;margin:0 auto;position:relative}
+.alinks{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px;position:relative}
+.alink{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:600;font-size:14px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.07);padding:11px 18px;border-radius:14px;transition:transform .15s}
+.alink:hover{transform:translateY(-2px)}
+/* privacy */
+.priv-grid{display:grid;gap:14px;margin-top:20px;grid-template-columns:1fr}
+@media(min-width:760px){.priv-grid{grid-template-columns:repeat(2,1fr)}}
+.pitem{border-radius:22px;padding:20px;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,rgba(255,248,235,.1),rgba(255,240,215,.03) 55%,rgba(255,248,235,.07));
+  border:1px solid rgba(255,250,240,.3);border-bottom-color:rgba(255,250,240,.14);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 4px 0 0 #7c8cff,0 8px 22px rgba(0,0,0,.25)}
+.pitem b{display:block;font-size:15px;margin-bottom:6px;position:relative}
+.pitem p{font-size:13.5px;color:#cfd3dc;position:relative}
+.pnote{margin-top:16px;font-size:13.5px;color:#aab1c0;text-align:center}
+/* download */
+.dl-card{--a:#8b5cf6;max-width:860px;margin:0 auto;text-align:center;padding:36px 22px}
+.dl-card img{width:92px;height:92px;border-radius:26px;border:2px solid rgba(255,255,255,.3);box-shadow:0 0 0 6px rgba(255,255,255,.06),0 0 40px rgba(139,92,246,.4),0 14px 40px rgba(0,0,0,.55);margin-bottom:18px;position:relative}
+.ver{font-size:14px;color:#cfd3dc;font-weight:600;margin:8px 0 22px;position:relative}
+.ver b{color:#fff}
+.steps{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:26px auto 0;position:relative}
+.step{flex:1;min-width:190px;background:rgba(10,13,22,.45);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:18px;text-align:left}
+.step .n{width:28px;height:28px;border-radius:50%;background:#8b5cf6;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13.5px;margin-bottom:10px}
+.step p{font-size:13px;color:#cfd3dc}
+.sha{margin-top:20px;font-size:11.5px;color:#8d94a5;word-break:break-all;position:relative}
+.sha b{color:#aab1c0}
+footer{text-align:center;color:#8d94a5;font-size:13px;padding:30px 0 34px}
+.ficons{display:flex;gap:16px;justify-content:center;align-items:center}
+.ficon-link{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);transition:transform .15s,border-color .15s}
+.ficon-link:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.45)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<div id="bgm"></div>
+<div id="loader"><div class="stage"><div class="orbit"></div><div class="stack"><img src="2-logo.png" alt=""></div></div><div class="bar"><div class="fill" id="fill"></div></div><p>VOICE ROOM</p></div>
+<div id="page">
+<nav><div class="nav-in">
+<a class="brand" href="#top"><img src="2-logo.png" alt="Voice Room logo">Voice Room</a>
+<div class="nav-links"><a href="#features">Features</a><a href="#about">About</a><a href="#privacy">Privacy</a></div>
+</div></nav>
+<header class="hero wrap" id="top">
+<span class="pill">FREE ANDROID APP</span>
+<div><img class="logo" src="2-logo.png" alt="Voice Room app icon"></div>
+<h1>Voice Room</h1>
+<p class="sub">Free voice chat for friends. Create a room, share the code and talk. No account, no ads, just your voice.</p>
+<div class="cta-row">
+<a class="btn ghost" href="#features">See features</a>
+</div>
+<div class="chips"><span class="chip"><b>~1.4 MB</b> install</span><span class="chip"><b>No sign-up</b> needed</span><span class="chip"><b>Free</b> forever</span><span class="chip"><b>No ads</b></span></div>
+<div class="mock reveal">
+<div class="mock-top"><img src="2-logo.png" alt=""><div><b>Weekend Squad</b><span>4 friends talking</span></div></div>
+<div class="mock-code">482913</div>
+<div class="mock-row"><div class="avatar" style="background:#4a6cf7">A</div><div class="avatar" style="background:#8d5bff">R</div><div class="avatar mute" style="background:#3a8a5f">M</div><div class="avatar" style="background:#c2455f">S</div></div>
+<div class="mock-btns">
+<div class="mock-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg></div>
+<div class="mock-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg></div>
+<div class="mock-btn red"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div>
+</div>
+</div>
+</header>
+<section id="about-app"><div class="wrap center">
+<h2 class="h2c">About the app</h2>
+<div class="big">Talk together, from anywhere</div>
+<p class="lead">Voice Room is a free voice chat app for Android. One tap creates a room, one code brings your friends in. Your voice travels directly between phones, encrypted, with no server of ours in between. There is no account to create, nothing to pay and nothing to set up.</p>
+<p class="lead" style="margin-top:12px">Made for gamers: keep talking while you play, with mic, deafen, volume and leave controls right in the notification shade.</p>
+</div></section>
+<section id="features"><div class="wrap">
+<div class="center"><h2 class="h2c">Features</h2><div class="big">Small app, everything you need</div><p class="lead">Every feature below is in the app today. No promises, no locked tiers.</p></div>
+<div class="grid">
+<div class="card reveal" style="--a:#8b5cf6"><div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M3 12h10"/><path d="m9 8 4 4-4 4"/></svg></div><h3>Instant rooms</h3><p>Create a room in one tap and share the 6-digit code. Add a password to keep random people out, or leave it open.</p></div>
+<div class="card reveal" style="--a:#7c8cff"><div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg></div><h3>No account</h3><p>Pick a name and join. No email, no phone number, no sign-up form. Your profile stays on your phone.</p></div>
+<div class="card reveal" style="--a:#c084fc"><div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="2"/><rect x="17" y="14" width="4" height="6" rx="2"/></svg></div><h3>Your audio, your way</h3><p>Switch between earpiece, speaker, wired headphones and Bluetooth mid-call, with noise suppression and echo cancellation built in.</p></div>
+<div class="card reveal" style="--a:#ec4899"><div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="m15 10 6-3v10l-6-3"/></svg></div><h3>Made for recording</h3><p>Screen-recorder friendly audio moves your friends' voices to media audio, so your gameplay recording or live stream captures them too.</p></div>
+<div class="card reveal" style="--a:#facc15"><div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="15" r="5"/><path d="M8.5 10.5 5 3h5l2 4 2-4h5l-3.5 7.5"/></svg></div><h3>Badges and rewards</h3><p>Earn badges the longer you spend in rooms and pick one to show next to your name. Progress lives on your phone.</p></div>
+<div class="card reveal" style="--a:#4ade80"><div class="ficon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></div><h3>Tiny and free</h3><p>About 1.4 MB to download, no ads, no cost. Runs on Android 10 and up, and updates itself when you say so.</p></div>
+</div></div></section>
+<section id="about"><div class="wrap">
+<div class="center"><h2 class="h2c">About us</h2><div class="big">Created by Tamil Crafters Studio</div></div>
+<div class="card about-card reveal">
+<p>Tamil Crafters Studio is an indie studio from Tamil Nadu, India, known for free Minecraft packs, creator tools and small apps with no cost and no accounts. Voice Room is built the same way: free for everyone, forever.</p>
+<div class="alinks">
+<a class="alink" href="https://tamilcraftersstudio.in/" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#cfd3dc" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/></svg>tamilcraftersstudio.in</a>
+<a class="alink" href="https://www.youtube.com/@ppygamingtamil" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="#cfd3dc"><path d="M8 5v14l11-7z"/></svg>YouTube - @ppygamingtamil</a>
+<a class="alink" href="https://www.curseforge.com/members/tamil_crafters/projects" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#cfd3dc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 8 4.5v9L12 20l-8-4.5v-9z"/><path d="M12 11 4 6.5M12 11l8-4.5M12 11v9"/></svg>CurseForge packs</a>
+</div></div></div></section>
+<section id="privacy"><div class="wrap">
+<div class="center"><h2 class="h2c">Privacy</h2><div class="big">Your voice is yours</div><p class="lead">The same policy that ships inside the app, in plain English.</p></div>
+<div class="priv-grid">
+<div class="pitem reveal"><b>No account, no sign-in</b><p>Voice Room does not collect your personal information and does not read your contacts, files, location, messages or other apps. No ads and no analytics.</p></div>
+<div class="pitem reveal"><b>Voice is never recorded</b><p>Your microphone is used live, only while you are in a room, to send your voice directly to the other people in that room, encrypted. Nothing you say is saved or sent to a server of ours.</p></div>
+<div class="pitem reveal"><b>Profile stays on your phone</b><p>Your name and optional photo are stored only on your device and shared with the people in your room over the encrypted connection. Clearing app data removes them.</p></div>
+<div class="pitem reveal"><b>What others can see</b><p>People in your room see your name, photo, mic state and IP address, which is how peer-to-peer voice works. A public room list shows room ID, room name, people count and password status, never names.</p></div>
+<div class="pitem reveal"><b>Connection services</b><p>To connect phones, the app uses public services (PeerJS cloud, a public room-list broker, Google STUN and a public relay). They can see connection data such as IP address and timing, but never your voice.</p></div>
+<div class="pitem reveal"><b>Passwords and permissions</b><p>A room password is never stored or sent in clear text. The app asks only for microphone, notifications and install permission for updates you choose to install. Not designed for children under 13.</p></div>
+</div>
+<p class="pnote">Questions or requests? Reach the studio through <a href="https://tamilcraftersstudio.in/" rel="noopener">tamilcraftersstudio.in</a>.</p>
+</div></section>
+<section id="download"><div class="wrap">
+<div class="card dl-card reveal">
+<img src="2-logo.png" alt="Voice Room app icon">
+<div class="big" style="font-size:clamp(26px,5vw,36px)">Get Voice Room</div>
+<div class="ver">Version <b id="ver-name">1.0.15</b> &middot; Free &middot; Android 10+ &middot; ~1.4 MB</div>
+<a class="btn" id="dl-btn" href="https://voiceroom.tamilcraftersstudio.in/VoiceRoom-r8ef3c1eb.apk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>Download APK</a>
+<div class="steps">
+<div class="step"><div class="n">1</div><p>Download the APK file from this page.</p></div>
+<div class="step"><div class="n">2</div><p>Open it. If Android asks, allow installs from your browser once.</p></div>
+<div class="step"><div class="n">3</div><p>Open Voice Room, pick a name and create your first room.</p></div>
+</div>
+<div class="sha">SHA-256: <b id="sha">8ef3c1eb12a5e4bd96ec276cc362450d1ab1db95b655acbaf5b82c5d0c843823</b></div>
+</div></div></section>
+<footer><div class="wrap">
+<div class="ficons">
+<a class="ficon-link" href="https://tamilcraftersstudio.in/" rel="noopener" aria-label="Tamil Crafters Studio website"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#cfd3dc" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/></svg></a>
+<a class="ficon-link" href="https://youtube.com/@ppygamingtamil" rel="noopener" aria-label="YouTube channel"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#cfd3dc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12.5" rx="3.5"/><path d="m10.5 9.8 4.5 2.5-4.5 2.5z" fill="#cfd3dc" stroke="none"/></svg></a>
+<a class="ficon-link" href="https://discord.gg/2bqKNwFZ9N" rel="noopener" aria-label="Discord community"><svg width="24" height="24" viewBox="0 0 24 24" fill="#cfd3dc"><path d="M18.6 5.3A16.6 16.6 0 0 0 14.5 4l-.5 1a12.7 12.7 0 0 0-4 0L9.5 4a16.6 16.6 0 0 0-4.1 1.3A17.2 17.2 0 0 0 2.7 18a16.8 16.8 0 0 0 5.1 2.6l1-1.6a11 11 0 0 1-1.7-.8l.4-.3a12 12 0 0 0 10 0l.4.3-1.7.8 1 1.6a16.8 16.8 0 0 0 5.1-2.6 17.1 17.1 0 0 0-2.7-12.7zM8.7 15.3c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.9.9 1.8 2c0 1.1-.8 2-1.8 2zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.9.9 1.8 2c0 1.1-.8 2-1.8 2z"/></svg></a>
+</div>
+</div></footer>
+</div>
+<script>
+var fill=document.getElementById('fill'),p=0;
+var t=setInterval(function(){p=Math.min(92,p+Math.random()*16);fill.style.width=p+'%';},160);
+window.addEventListener('load',function(){clearInterval(t);fill.style.width='100%';setTimeout(function(){document.getElementById('loader').classList.add('hide');document.body.classList.add('ready');},350);});
+setTimeout(function(){document.getElementById('loader').classList.add('hide');document.body.classList.add('ready');},4000);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+fetch('https://voiceroom.tamilcraftersstudio.in/version.json').then(function(r){return r.ok?r.json():null;}).then(function(v){if(!v||!v.apk)return;document.getElementById('dl-btn').href=v.apk;if(v.versionName)document.getElementById('ver-name').textContent=v.versionName;if(v.sha256)document.getElementById('sha').textContent=v.sha256;}).catch(function(){});
+</script>
+</body>
+</html>
