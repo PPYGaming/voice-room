@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ppygaming.github.io/voice-room/sitemap.xml
